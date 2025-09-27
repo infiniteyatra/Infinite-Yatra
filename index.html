@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Infinite Yatra - Travel Services</title>
+<style>
+   @import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;600&display=swap');
+   /* Reset */
+   *, *::before, *::after {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+   }
+   body {
+     font-family: 'Jost', sans-serif;
+     background: linear-gradient(135deg, #f0f5f9, #c9d6df);
+     color: #2c3e50;
+     line-height: 1.6;
+     min-height: 100vh;
+     display: flex;
+     flex-direction: column;
+   }
+   /* Sticky header */
+   header {
+     background: linear-gradient(90deg, #0077cc 0%, #005fa3 100%);
+     color: white;
+     font-weight: 600;
+     font-size: 2em;
+     padding: 1em 0;
+     text-align: center;
+     position: sticky;
+     top: 0;
+     z-index: 1000;
+     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+     user-select: none;
+   }
+   section {
+     max-width: 1100px;
+     margin: 2.5em auto;
+     padding: 0 1em 2em 1em;
+     background: white;
+     border-radius: 12px;
+     box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+     transition: box-shadow 0.3s ease-in-out;
+   }
+   section:hover {
+     box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+   }
+   h2 {
+     color: #0077cc;
+     font-weight: 600;
+     margin-bottom: 1em;
+     border-left: 6px solid #0077cc;
+     padding-left: 0.5em;
+     user-select: none;
+   }
+   .gallery {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 1.3em;
+     justify-content: center;
+   }
+   .gallery img {
+     width: 280px;
+     height: 180px;
+     object-fit: cover;
+     border-radius: 14px;
+     box-shadow: 0 4px 15px rgba(0,0,0,0.13);
+     transition: transform 0.25s ease, box-shadow 0.25s ease;
+     cursor: pointer;
+     user-select: none;
+   }
+   .gallery img:hover {
+     transform: scale(1.07) rotate(1deg);
+     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+     z-index: 10;
+     position: relative;
+   }
+   .btn-enquiry {
+     display: block;
+     margin: 3em auto;
+     padding: 1.1em 2.6em;
+     background: linear-gradient(90deg, #0077cc 0%, #005fa3 70%);
+     color: white;
+     font-size: 1.3em;
+     font-weight: 600;
+     border: none;
+     border-radius: 35px;
+     box-shadow: 0 6px 15px rgba(0, 95, 163, 0.54);
+     cursor: pointer;
+     transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+     user-select: none;
+     text-align: center;
+     letter-spacing: 0.05em;
+   }
+   .btn-enquiry:hover {
+     background: linear-gradient(90deg, #005fa3 0%, #003f6e 90%);
+     box-shadow: 0 10px 24px rgba(0, 63, 110, 0.7);
+     transform: scale(1.08);
+   }
+   #services {
+     display: none;
+     max-width: 600px;
+     margin: 1em auto 3em;
+     background: #f7f9fc;
+     padding: 1.4em 1.5em;
+     box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+     border-radius: 12px;
+     user-select: none;
+   }
+   #services button {
+     width: 100%;
+     margin: 0.75em 0;
+     padding: 0.85em 0;
+     font-size: 1.1em;
+     font-weight: 600;
+     border: 1.8px solid #0077cc;
+     background: white;
+     color: #0077cc;
+     border-radius: 14px;
+     cursor: pointer;
+     transition: background 0.35s ease, color 0.35s ease, transform 0.2s ease;
+     letter-spacing: 0.04em;
+     box-shadow: 0 4px 8px rgba(0, 119, 204, 0.35);
+   }
+   #services button:hover {
+     background: #0077cc;
+     color: white;
+     transform: scale(1.04);
+     box-shadow: 0 8px 20px rgba(0, 119, 204, 0.58);
+   }
+   form {
+     display: none;
+     max-width: 600px;
+     margin: 1.5em auto 3em;
+     background: white;
+     padding: 2em 2.5em;
+     border-radius: 14px;
+     box-shadow: 0 12px 26px rgba(0,0,0,0.1);
+     user-select: none;
+   }
+   form h3 {
+     color: #0077cc;
+     margin-bottom: 1.3em;
+     font-weight: 700;
+     letter-spacing: 0.04em;
+     user-select: text;
+   }
+   form label {
+     display: block;
+     margin-bottom: 0.6em;
+     font-weight: 600;
+     color: #355870;
+     user-select: text;
+   }
+   form input, form textarea, form select {
+     width: 100%;
+     padding: 0.65em 1em;
+     margin-bottom: 1.3em;
+     font-size: 1em;
+     border: 2px solid #cfd8dc;
+     border-radius: 8px;
+     transition: border-color 0.3s ease;
+     font-family: 'Jost', sans-serif;
+     font-weight: 400;
+     color: #34495e;
+     resize: vertical;
+     box-sizing: border-box;
+     user-select: text;
+   }
+   form input:focus, form textarea:focus, form select:focus {
+     border-color: #0077cc;
+     outline: none;
+     box-shadow: 0 0 5px #0077ccaa;
+   }
+   form textarea {
+     min-height: 90px;
+   }
+   form button {
+     width: 100%;
+     background: linear-gradient(90deg, #0077cc 0%, #005fa3 80%);
+     color: white;
+     border: none;
+     border-radius: 35px;
+     padding: 1.2em;
+     font-size: 1.25em;
+     font-weight: 700;
+     cursor: pointer;
+     transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+     user-select: none;
+     letter-spacing: 0.04em;
+     box-shadow: 0 8px 20px rgba(0, 95, 163, 0.65);
+   }
+   form button:hover {
+     background: linear-gradient(90deg, #005fa3 0%, #003f6e 90%);
+     box-shadow: 0 12px 28px rgba(0, 63, 110, 0.85);
+     transform: scale(1.05);
+   }
+   /* Responsive */
+   @media (max-width: 740px) {
+     .gallery img {
+       width: 90vw;
+       height: 50vw;
+     }
+     section {
+       margin: 1.5em 1em;
+       padding: 1.2em 1em 2em 1em;
+     }
+     form {
+       padding: 1.5em 1.2em;
+     }
+   }
+</style>
+</head>
+<body>
+<header>Infinite Yatra - Travel Services</header>
+<section>
+<h2>Temples Across India</h2>
+<div class="gallery" id="temple-gallery">
+<img src="https://example.com/temple1.jpg" alt="Temple 1" />
+<img src="https://example.com/temple2.jpg" alt="Temple 2" />
+<img src="https://example.com/temple3.jpg" alt="Temple 3" />
+<img src="https://example.com/temple4.jpg" alt="Temple 4" />
+</div>
+</section>
+<section>
+<h2>Popular Trip Destinations</h2>
+<div class="gallery" id="trip-gallery">
+<img src="https://example.com/manali.jpg" alt="Manali" />
+<img src="https://example.com/shimla.jpg" alt="Shimla" />
+<img src="https://example.com/kerala.jpg" alt="Kerala" />
+<img src="https://example.com/other1.jpg" alt="Other Place" />
+</div>
+</section>
+<button class="btn-enquiry" id="btn-enquiry">Enquiry</button>
+<section id="services">
+<button data-service="plan">Personalized Tour Plans</button>
+<button data-service="travel">Travel Services</button>
+<button data-service="darshan">Temple Darshan Assistance</button>
+<button data-service="hotel">Hotel Bookings</button>
+</section>
+<!-- Forms -->
+<form id="form-plan">
+<h3>Personalized Tour Plans</h3>
+<label for="plan-name">Name:</label>
+<input type="text" id="plan-name" name="name" required />
+<label for="plan-email">Email:</label>
+<input type="email" id="plan-email" name="email" required />
+<label for="plan-phone">Phone (optional):</label>
+<input type="tel" id="plan-phone" name="phone" />
+<label for="plan-destination">Destination to cover:</label>
+<input type="text" id="plan-destination" name="destination" required />
+<label for="plan-date">Date:</label>
+<input type="date" id="plan-date" name="date" required />
+<label for="plan-adults">Number of Adults:</label>
+<input type="number" id="plan-adults" name="adults" min="1" required />
+<label for="plan-kids">Number of Kids below 7 Years:</label>
+<input type="number" id="plan-kids" name="kids" min="0" />
+<label for="plan-start">Journey start from:</label>
+<input type="text" id="plan-start" name="start" required />
+<label for="plan-inclusions">Inclusions needed:</label>
+<textarea id="plan-inclusions" name="inclusions"></textarea>
+<label for="plan-requests">Any other requests:</label>
+<textarea id="plan-requests" name="requests"></textarea>
+<button type="submit">Submit Enquiry</button>
+</form>
+<form id="form-travel">
+<h3>Travel Services</h3>
+<label for="travel-name">Name:</label>
+<input type="text" id="travel-name" name="name" required />
+<label for="travel-email">Email:</label>
+<input type="email" id="travel-email" name="email" required />
+<label for="travel-phone">Phone (optional):</label>
+<input type="tel" id="travel-phone" name="phone" />
+<label for="travel-request">Request:</label>
+<textarea id="travel-request" name="request" required></textarea>
+<button type="submit">Submit Enquiry</button>
+</form>
+<form id="form-darshan">
+<h3>Temple Darshan Assistance</h3>
+<label for="darshan-name">Name:</label>
+<input type="text" id="darshan-name" name="name" required />
+<label for="darshan-email">Email:</label>
+<input type="email" id="darshan-email" name="email" required />
+<label for="darshan-phone">Phone (optional):</label>
+<input type="tel" id="darshan-phone" name="phone" />
+<label for="darshan-request">Request:</label>
+<textarea id="darshan-request" name="request" required></textarea>
+<button type="submit">Submit Enquiry</button>
+</form>
+<form id="form-hotel">
+<h3>Hotel Bookings</h3>
+<label for="hotel-name">Name:</label>
+<input type="text" id="hotel-name" name="name" required />
+<label for="hotel-email">Email:</label>
+<input type="email" id="hotel-email" name="email" required />
+<label for="hotel-phone">Phone (optional):</label>
+<input type="tel" id="hotel-phone" name="phone" />
+<label for="hotel-request">Request:</label>
+<textarea id="hotel-request" name="request" required></textarea>
+<button type="submit">Submit Enquiry</button>
+</form>
+<script>
+ const btnEnquiry = document.getElementById('btn-enquiry');
+ const servicesSection = document.getElementById('services');
+ const forms = {
+   plan: document.getElementById('form-plan'),
+   travel: document.getElementById('form-travel'),
+   darshan: document.getElementById('form-darshan'),
+   hotel: document.getElementById('form-hotel')
+ };
+ btnEnquiry.onclick = () => {
+   servicesSection.style.display = 'block';
+   // Hide all forms when showing services
+   Object.values(forms).forEach(form => form.style.display = 'none');
+   servicesSection.scrollIntoView({behavior: 'smooth'});
+ };
+ servicesSection.addEventListener('click', (e) => {
+   if (e.target.tagName === 'BUTTON') {
+     const service = e.target.getAttribute('data-service');
+     // Hide all forms first
+     Object.values(forms).forEach(form => form.style.display = 'none');
+     // Show the selected form
+     if (forms[service]) {
+       forms[service].style.display = 'block';
+       forms[service].scrollIntoView({behavior: 'smooth'});
+     }
+   }
+ });
+ // Form submission handler for all forms
+ Object.values(forms).forEach(form => {
+   form.addEventListener('submit', function(event) {
+     event.preventDefault();
+     alert('Thank you for your enquiry. We will contact you shortly!');
+     form.reset();
+     form.style.display = 'none';
+     servicesSection.style.display = 'none';
+   });
+ });
+</script>
+</body>
+</html>
